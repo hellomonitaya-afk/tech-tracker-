@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>科技赛道景气一览表 | Tech Tracker</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d28;--border:#2a2d3a;--text:#c9d1d9;--dim:#8b949e;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#bc8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:20px;font-weight:700;color:#fff}
+header .sub{font-size:12px;color:var(--dim)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid var(--border);color:var(--dim);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;transition:all .2s}
+nav button:hover,nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1200px;margin:0 auto;padding:24px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h3{font-size:15px;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.green{background:var(--green)}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.dot.blue{background:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.metric{text-align:center;padding:16px;background:rgba(255,255,255,.03);border-radius:8px}
+.metric .val{font-size:28px;font-weight:700;color:#fff}
+.metric .lbl{font-size:12px;color:var(--dim);margin-top:4px}
+.metric .chg{font-size:13px;margin-top:2px}
+.chg.up{color:var(--green)}.chg.down{color:var(--red)}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.tag.long{background:rgba(63,185,80,.15);color:var(--green)}
+.tag.neutral{background:rgba(210,153,34,.15);color:var(--amber)}
+.tag.focus{background:rgba(88,166,255,.15);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid rgba(42,45,58,.5)}
+tr:hover td{background:rgba(255,255,255,.02)}
+.detail-section{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.detail-header{background:var(--card);padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.detail-header:hover{background:rgba(255,255,255,.03)}
+.detail-header h4{font-size:15px;color:#fff}
+.detail-header .arrow{transition:transform .3s;font-size:12px;color:var(--dim)}
+.detail-body{display:none;padding:18px;border-top:1px solid var(--border);font-size:13px;line-height:1.8}
+.detail-body.show{display:block}
+.detail-body p{margin-bottom:8px}
+.detail-body ul{padding-left:20px;margin-bottom:8px}
+.detail-body li{margin-bottom:4px}
+.qa-input{width:100%;background:var(--bg);border:1px solid var(--border);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;outline:none;resize:none;min-height:60px}
+.qa-input:focus{border-color:var(--accent)}
+.qa-submit{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:14px;margin-top:8px}
+.qa-result{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:12px;display:none;font-size:13px;line-height:1.8}
+.qa-result.show{display:block}
+.qa-result .qa-q{color:var(--accent);font-weight:600;margin-bottom:8px}
+.qa-result .qa-a{color:var(--text)}
+.qa-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qa-suggestions button{background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3);color:var(--accent);padding:6px 14px;border-radius:16px;cursor:pointer;font-size:12px;transition:all .2s}
+.qa-suggestions button:hover{background:rgba(88,166,255,.2)}
+.chain-flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;padding:16px 0}
+.chain-node{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 20px;text-align:center;min-width:120px}
+.chain-node .cn-title{font-size:13px;font-weight:700;color:#fff}
+.chain-node .cn-sub{font-size:11px;color:var(--dim)}
+.chain-arrow{font-size:20px;color:var(--accent);margin:0 4px}
+.risk-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(42,45,58,.3)}
+.risk-row .risk-l{font-size:13px}
+.risk-row .risk-r{font-size:13px;font-weight:600}
+footer{text-align:center;padding:24px;color:var(--dim);font-size:12px}
+@media(max-width:768px){header{flex-direction:column;align-items:flex-start}nav{width:100%;overflow-x:auto}.grid2{grid-template-columns:1fr}.chain-flow{flex-direction:column;gap:8px}.chain-arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>📊 科技赛道景气一览表 <span class="sub">V5 | 2026-06-16</span></h1></div>
+<nav>
+<button class="active" onclick="switchTab('dashboard')">仪表盘</button>
+<button onclick="switchTab('chain')">产业链传导</button>
+<button onclick="switchTab('sectors')">细分赛道</button>
+<button onclick="switchTab('matrix')">决策矩阵</button>
+<button onclick="switchTab('qa')">智能问答</button>
+</nav>
+</header>
+
+<main>
+
+<!-- TAB 1: 仪表盘 -->
+<section id="dashboard" class="active">
+<div class="grid3">
+<div class="metric"><div class="val">14</div><div class="lbl">覆盖细分赛道</div></div>
+<div class="metric"><div class="val">70+</div><div class="lbl">引用券商研报</div></div>
+<div class="metric"><div class="val chg up">5个</div><div class="lbl">当前看多赛道</div></div>
+<div class="metric"><div class="val chg up">5个</div><div class="lbl">当前中性赛道</div></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3><span class="dot blue"></span>核心赛道实时指标</h3>
+<table>
+<thead><tr><th>赛道</th><th>核心指标</th><th>当前值</th><th>决策</th><th>下次评估</th></tr></thead>
+<tbody>
+<tr><td>半导体设备</td><td>北方华创PS(2026E)</td><td>9.0x</td><td><span class="tag long">看多</span></td><td>中报合同负债</td></tr>
+<tr><td>存储芯片</td><td>DDR5现货价</td><td>$41.90</td><td><span class="tag neutral">中性偏多</span></td><td>美光季报(6月底)</td></tr>
+<tr><td>光模块</td><td>1.6T出货量</td><td>5000万+(26年)</td><td><span class="tag long">看多</span></td><td>CSP季报</td></tr>
+<tr><td>MLCC</td><td>国内原厂涨价</td><td>+20%（6月）</td><td><span class="tag long">看多</span></td><td>月度库存</td></tr>
+<tr><td>光纤</td><td>G652D裸纤价</td><td>83.4元/芯公里</td><td><span class="tag neutral">中性偏多</span></td><td>产能公告</td></tr>
+<tr><td>PCB</td><td>AI PCB市场</td><td>$100亿(2026E)</td><td><span class="tag neutral">中性偏多</span></td><td>季度订单</td></tr>
+<tr><td>AI软件/SaaS</td><td>Anthropic ARR</td><td>$440亿</td><td><span class="tag neutral">中性</span></td><td>每季ARR</td></tr>
+<tr><td>消费电子</td><td>iPhone18备货</td><td>2.65亿台</td><td><span class="tag long">看多</span></td><td>Q3发布会</td></tr>
+<tr><td>人形机器人</td><td>Optimus量产</td><td>7-8月启动</td><td><span class="tag long">看多</span></td><td>V3发布后</td></tr>
+<tr><td>AI电力/液冷</td><td>液冷渗透率</td><td>~20%→65%(2030E)</td><td><span class="tag long">看多</span></td><td>英伟达新品</td></tr>
+</tbody></table></div>
+
+<div class="grid2"><div class="card"><h3><span class="dot green"></span>当前看多赛道</h3>
+<ul style="font-size:13px;line-height:2;list-style:none;padding:0">
+<li>✅ 半导体设备 — PS 9.0x区间中枢，订单增速+38%仍在加速</li>
+<li>✅ 光模块 — PE仅20余倍，物料缺口Q2起收窄</li>
+<li>✅ MLCC — 涨价初期（+20%），现货翻倍，缺口20%</li>
+<li>✅ 人形机器人 — V3量产前1-2月，前期涨幅<20%</li>
+<li>✅ 消费电子 — 折叠屏Q3发布前布局窗口</li>
+</ul></div>
+<div class="card"><h3><span class="dot amber"></span>核心风险监控</h3>
+<ul style="font-size:13px;line-height:2;list-style:none;padding:0">
+<li>⚠️ 存储 — BofA指标143 > 历史峰值126，关注增速变化</li>
+<li>⚠️ 设备 — 订单增速连续2季放缓→转向谨慎</li>
+<li>⚠️ 光模块 — CSP Capex绝对值降→转向谨慎</li>
+<li>⚠️ AI软件 — ARR增速跌破30%→PS断崖风险</li>
+<li>⚠️ 光纤 — 2027H1后新产能释放→窗口收窄</li>
+</ul></div></div>
+</section>
+
+<!-- TAB 2: 产业链传导 -->
+<section id="chain">
+<div class="card"><h3><span class="dot blue"></span>AI产业链三层传导框架</h3>
+<p style="font-size:13px;color:var(--dim);margin-bottom:16px">本轮AI科技研究的<strong>总纲</strong>——CapEx先行→GPU出货验证→Token消耗滞后确认</p>
+<div class="chain-flow">
+<div class="chain-node"><div class="cn-title">⬆ 上游设备/材料</div><div class="cn-sub">CapEx领先6-12月<br>设备订单→合同负债<br>PS 9.0x</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node"><div class="cn-title">⬆ 上游硬件</div><div class="cn-sub">云厂Capex领先3-6月<br>PCB $56亿→$100亿<br>光模块PE 20x</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node"><div class="cn-title">◼ 中游芯片</div><div class="cn-sub">GPU/HBM当期验证<br>1.6T出货5000万+<br>DDR5 $41.90</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node"><div class="cn-title">⬇ 下游CSP/模型</div><div class="cn-sub">Token消耗同步验证<br>OpenRouter 22.7T/周<br>ARR $440亿</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node"><div class="cn-title">⬇ 应用端</div><div class="cn-sub">滞后6-12月最后验证<br>Agent渗透/付费转化<br>Q2首季盈利</div></div>
+</div></div>
+
+<div class="card"><h3><span class="dot amber"></span>跨环节风险信号（6条传导链）</h3>
+<table>
+<thead><tr><th>风险信号</th><th>出现在哪个环节</th><th>领先多久</th><th>触发操作</th></tr></thead>
+<tbody>
+<tr><td>晶圆厂Capex增速见顶</td><td>上游</td><td>领先6-12月</td><td>对设备/材料转向谨慎</td></tr>
+<tr><td>存储价格加速度衰减</td><td>中游</td><td>领先0-2季</td><td>对存储转向谨慎</td></tr>
+<tr><td>云厂Capex绝对值下降</td><td>上游→中游</td><td>领先1-2季</td><td>对光模块/PCB转向谨慎</td></tr>
+<tr><td>Token消耗增速放缓</td><td>下游</td><td>滞后验证</td><td>对AI应用转向谨慎</td></tr>
+<tr><td>ARR增速跌破30%</td><td>下游</td><td>当期</td><td>规避AI软件</td></tr>
+<tr><td>CSP收入跟不Capex</td><td>下游验证</td><td>滞后</td><td>对AI硬件全面转向谨慎</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- TAB 3: 细分赛道详情 -->
+<section id="sectors">
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>存储芯片 —"大宗商品型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>一句话本质</strong>：存储是大宗商品，研究框架与石油/铜矿更接近，不能套用普通半导体框架。CR3≈95%，价格是唯一核心变量。</p>
+<p><strong>三大驱动</strong>：①DRAM/NAND价格（现货领先合约约1季）②原厂Capex（领先价格6-9月）③HBM产能挤出（产能向HBM倾斜→传统存储被动涨价）</p>
+<p><strong>当前数据</strong>：DDR5现货$41.90 | DRAM合约价Q2环比+48-63% | HBM4渗透率51% | 2026年存储产值$8893亿→2027年$1.28万亿</p>
+<p><strong>估值</strong>：三星PE 5.8x/PB 2.1x/ROE 42% | SK海力士PE 4.3x/PB 2.4x/ROE 78%</p>
+<p><strong>PB-ROE框架</strong>：ROE 5%→PB 1.0-1.2x | ROE 30-40%→PB 2.5-3.0x | ROE 60%→PB 3.0x+</p>
+<p><strong>趋势判断信号</strong>：ASP同比仍在加速+PB<历史均值-1σ→看多 | 现货连续4周下跌+合约价涨幅收敛→转向谨慎 | OP峰值前1季(预计2Q27)→规避</p>
+<p><strong>来源</strong>：Bernstein(2026-01), Nomura(2026-06), UBS, Goldman Sachs</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>半导体设备 —"订单二阶导驱动型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>一句话本质</strong>：股价跟订单增速的二阶导走，不是绝对值。"高订单"已被定价，超额收益来自增速变化速度。</p>
+<p><strong>核心传导链</strong>：晶圆厂Capex→招标→新签订单→合同负债→收入确认。每环节3-6月时间差。</p>
+<p><strong>当前数据</strong>：北方华创¥603.36，PS 9.0x(26E)，PE 44x(26E)/35x(27E) | 2026E订单640-650亿→2027E 900-1000亿(+38%)</p>
+<p><strong>PS映射</strong>：合同负债增速50%+→PS 12-15x | 30-50%→9-12x | 15-30%→7-9x | 负增长→4-5x</p>
+<p><strong>趋势判断信号</strong>：合同负债增速仍在加速+PS<9x→看多 | 连续2季放缓→转向谨慎 | 增速降至个位数→规避</p>
+<p><strong>远期空间</strong>：中国设备市场$381亿(26年)→$700-800亿(27年)→市值2万亿。核心风险：美国进一步限制设备出口。</p>
+<p><strong>来源</strong>：长江证券(2025), Bernstein(PT ¥680), 天风证券(2026-06), 西部证券(2026-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>光模块（可插拔）—"Capex×物料双变量型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>一句话本质</strong>：需求由云厂Capex决定（高度确定），但交付由物料决定（高度不确定）。PE仅20余倍。</p>
+<p><strong>BOM拆解</strong>：EML芯片22% + DSP 31% + Driver+TIA 14% + 无源器件12% + PCBA+管壳15% + 探测器3%</p>
+<p><strong>六大物料紧缺</strong>：EML(缓解2027)>法拉第旋片>DSP/CW光源>磷化铟衬底>设备</p>
+<p><strong>技术代际</strong>：800G(主力)→1.6T(加单2000万+)→3.2T(2027+)</p>
+<p><strong>趋势判断信号</strong>：CSP Capex>30%+PE<25x→看多 | Capex绝对值下降(非增速放缓)→转向谨慎 | 连续2季Capex下修+PE>30x→规避</p>
+<p><strong>来源</strong>：长江证券光模块框架(2025-08), 广发证券(2026-06), 国盛证券(2026-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>CPO —"0→1验证期"（新拆分赛道）</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>为什么独立研究？</strong>CPO和可插拔光模块处于完全不同生命周期：CPO是0→1，看英伟达/博通量产进度；可插拔是1→10，看Capex增速。</p>
+<p><strong>核心优势</strong>：功耗降至可插拔27%（每800G仅4-5W），突破铜缆限制，跨机架扩展。</p>
+<p><strong>当前短板</strong>：光引擎+FAU单套$3.5-4万、微环调制良率低、CW光源功率瓶颈、跨厂商标准缺失。</p>
+<p><strong>结构件拆解</strong>（英伟达Q3450）：4颗Quantum-X800 ASIC + 72个1.6T光引擎 + 18个ELS模组 + 1152根光纤</p>
+<p><strong>投资节奏</strong>：先关注CW光源/FAU/ELS模组（分工清晰+率先参与联合研发）→再关注CPO耦合设备/保偏光纤/先进封装</p>
+<p><strong>来源</strong>：西部证券《CPO商业化节奏探讨》(2026-04-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>PCB —"价值量重估型"（量化升级）</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>一句话本质</strong>：AI服务器PCB单机价值量从$30跃升至$300+。不是数量翻倍，是价值量跃升。</p>
+<p><strong>CICC量化模型</strong>：2026年AI PCB $100亿（GPU PCB $26.4亿 + ASIC PCB $44.6亿 + 光模块PCB $15.7亿 + 交换机PCB ~$13亿）</p>
+<p><strong>ASIC PCB赶超</strong>：2026年博通+联发科ASIC出货首次超越英伟达GPU，且ASIC单卡PCB价值更高（$550 vs $420）</p>
+<p><strong>技术迭代</strong>：M9/PTFE/石英布新材料、正交背板替代铜缆、HDI载板化（CoWoP）</p>
+<p><strong>趋势判断信号</strong>：单GPU价值量增速>50%+客户买单→看多 | 增速<20%→估值顶 | 客户转嫁成本→规避</p>
+<p><strong>来源</strong>：CICC《AI进化论》(2025-08-10), Citi(2026-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>MLCC（被动元件）—"库存周期型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>涨价三阶段</strong>：初期（大涨）→中期（震荡）→末期（库存60天+→不跟）。当前处于<strong>涨价初期</strong>。</p>
+<p><strong>当前数据</strong>：国内原厂6月+20%，现货翻倍，交期24周，缺口约20%。村田6-7月释放涨价信号。日电/村田7月1日电感+50%+。</p>
+<p><strong>趋势判断信号</strong>：库存<50天+涨价初期→看多 | 库存回升60天+或连涨后股价不创新高→转向谨慎</p>
+<p><strong>来源</strong>：华福证券(2026-06-08/09), Goldman Sachs(2026-06-08)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>AI电力/液冷 —"基础设施瓶颈型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>核心驱动</strong>：GPU功耗从700W→1800W+，机柜从40kW→500kW-1MW，倒逼供电和散热全面升级。</p>
+<p><strong>三大方向</strong>：800V HVDC（替代48V）| SST固态变压器（AC-DC效率提升）| 燃气轮机/柴油发电（备用电源+基荷）</p>
+<p><strong>液冷渗透率</strong>：当前~20%→2027年~40%→2030年~65%。技术路线：冷板→浸没→芯片级。</p>
+<p><strong>来源</strong>：1.7/1.8 PDF + CIME预测</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>AI端侧 —"0→1导入期"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>三线并进</strong>：AI PC（英伟达RTX Spark Q3上市）+ AI手机（iPhone 18折叠屏Q3发布）+ AI眼镜（2026全球1750万副）</p>
+<p><strong>渗透率投资阶段</strong>：3-15%阶段股价最好。当前ARM PC<10%，处于最佳投资区间。</p>
+<p><strong>趋势判断信号</strong>：距产品发布3-6月+渗透率3-10%→看多 | 渗透率>30%或首销miss→转向谨慎</p>
+<p><strong>来源</strong>：MS Computex(2026-06), JPM(2026-06), 光大海外科技(2026-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>AI软件/SaaS —"ARR增速×NRR双变量型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>ARR↔PS量化</strong>：100%+增速→25-65x | 50-100%→20-40x | 30-50%→12-20x | 20-30%→8-12x | <20%→4-8x</p>
+<p><strong>核心风险</strong>：ARR增速从50%降到30%时，PS<strong>断崖而非线性</strong>收缩——从"颠覆性增长"框架切换至"成熟增长"框架。</p>
+<p><strong>下游三层验证闭环</strong>：CSP Capex投入→大模型能力提升→Token消耗（OpenRouter 22.7T/周）→ARR货币化（Anthropic Q2首季盈利）</p>
+<p><strong>Rule of X</strong>：AI native高增长期：增速×2+FCF margin>40% | 传统SaaS：增速+FCF margin>40%</p>
+<p><strong>趋势判断信号</strong>：ARR>50%+NRR>120%+P/ARR<20x→看多 | ARR连续3季下滑→转向谨慎 | NRR<100%→规避</p>
+<p><strong>来源</strong>：Jefferies CSP(2026-03), 招商计算机(2026-06), 申万计算机(2026-06), JPM软件(2026-06)</p></div></div>
+
+<div class="detail-section"><div class="detail-header" onclick="toggleDetail(this)"><h4>0→1赛道 —"里程碑驱动型"</h4><span class="arrow">▼</span></div>
+<div class="detail-body"><p><strong>Sell the news概率模型</strong>：前期涨幅<20%→sell概率30% | 20-40%→50% | 40-60%→<strong>70%</strong> | >60%→85%</p>
+<p><strong>当前催化剂</strong>：特斯拉Optimus V3 7-8月量产 | 宇树7月上市 | SpaceX 6月底IPO</p>
+<p><strong>终局市值折现（Optimus）</strong>：乐观$5000亿(2035)→当前$1200亿 | 中性$2000亿→$500亿 | 悲观$500亿→$150亿</p>
+<p><strong>趋势判断信号</strong>：距催化剂30-90天+前期涨幅<20%→看多 | 催化剂兑现+涨幅>40%→sell the news | 连续2个催化剂不创新高→规避</p>
+</div></div>
+</section>
+
+<!-- TAB 4: 决策矩阵 -->
+<section id="matrix">
+<div class="card"><h3><span class="dot blue"></span>14赛道 × 当前决策 × 阈值信号 × 下次评估</h3>
+<table style="font-size:12px">
+<thead><tr><th>赛道</th><th>决策</th><th>核心变量</th><th>阈值信号</th><th>下次</th></tr></thead>
+<tbody>
+<tr><td>半导体设备</td><td><span class="tag long">看多</span></td><td>合同负债增速二阶导</td><td>连续2季放缓→转向谨慎</td><td>中报</td></tr>
+<tr><td>存储芯片</td><td><span class="tag neutral">中性偏多</span></td><td>ASP环比+OP峰值</td><td>OP峰值前1季(2Q27)</td><td>美光季报</td></tr>
+<tr><td>光模块(可插拔)</td><td><span class="tag long">看多</span></td><td>CSP Capex+物料</td><td>Capex绝对值降→转向谨慎</td><td>CSP季报</td></tr>
+<tr><td>CPO</td><td><span class="tag focus">关注</span></td><td>英伟达/博通量产进度</td><td>Spectrum-X出货超预期→加仓</td><td>GTC</td></tr>
+<tr><td>PCB</td><td><span class="tag neutral">中性偏多</span></td><td>AI PCB $100亿+客户买单</td><td>客户取消买单→规避</td><td>季度</td></tr>
+<tr><td>MLCC</td><td><span class="tag long">看多</span></td><td>库存天数</td><td>回升60天+→转向谨慎</td><td>月度</td></tr>
+<tr><td>光纤</td><td><span class="tag neutral">中性偏多</span></td><td>新产能释放</td><td>集中公告→窗口收窄</td><td>季度</td></tr>
+<tr><td>芯片设计/代工</td><td><span class="tag long">看多</span></td><td>库存+利用率</td><td>库存>180天→规避</td><td>季报</td></tr>
+<tr><td>AI电力/液冷</td><td><span class="tag long">看多</span></td><td>HVDC渗透率</td><td>GPU功耗见顶→转向谨慎</td><td>英伟达新品</td></tr>
+<tr><td>CPU/NPU</td><td><span class="tag long">看多</span></td><td>ARM渗透率</td><td>ARM<15%→中性</td><td>季报</td></tr>
+<tr><td>AI端侧</td><td><span class="tag long">看多</span></td><td>AI PC出货</td><td>渗透率>30%→转向谨慎</td><td>发布会</td></tr>
+<tr><td>AI软件/SaaS</td><td><span class="tag neutral">中性</span></td><td>ARR+NRR</td><td>NRR<100%→规避</td><td>每季</td></tr>
+<tr><td>0→1赛道</td><td><span class="tag focus">关注</span></td><td>催化剂+price-in</td><td>涨>40%→sell the news</td><td>催化剂日历</td></tr>
+<tr><td>消费电子</td><td><span class="tag long">看多</span></td><td>产品周期</td><td>渗透率>30%→转向谨慎</td><td>发布会</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- TAB 5: 智能问答 -->
+<section id="qa">
+<div class="card"><h3><span class="dot blue"></span>基于投研体系的智能问答</h3>
+<p style="font-size:13px;color:var(--dim);margin-bottom:12px">试试问这些</p>
+<div class="qa-suggestions" id="qaSuggestions"></div>
+<textarea class="qa-input" id="qaInput" placeholder="例如：存储芯片现在是看多时机吗？光模块的风险是什么？PCB怎么估值？MLCC涨价到什么时候？什么情况要对半导体设备转向谨慎？CPO现在能关注吗？..."></textarea>
+<button class="qa-submit" onclick="askQuestion()">提问</button>
+<div class="qa-result" id="qaResult"></div></div>
+</section>
+
+</main>
+<footer>科技赛道景气一览表 V5 | 基于70+篇券商研报构建 | 数据截止 2026-06-16 | 仅供研究参考，不构成投资建议</footer>
+
+<script>
+function switchTab(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelector(`nav button[onclick*="${id}"]`).classList.add('active')}
+function toggleDetail(el){const body=el.nextElementSibling;const arrow=el.querySelector('.arrow');const isOpen=body.classList.contains('show');document.querySelectorAll('.detail-body').forEach(d=>d.classList.remove('show'));document.querySelectorAll('.arrow').forEach(a=>a.textContent='▼');if(!isOpen){body.classList.add('show');arrow.textContent='▲'}}
+
+const KB={
+"存储芯片|现在是买入时机|存储估值|存储PB":"存储芯片当前处于ASP加速中但BofA指标143超历史峰值126的敏感阶段。📊 **当前数据**：DDR5现货$41.90 | 合约价Q2环比+48-63% | 三星PE 5.8x/PB 2.1x/ROE 42% | SK海力士PE 4.3x/PB 2.4x/ROE 78%。🎯 **研判**：**中性偏多**。JPM和Nomura认为过去一周11%回调是介入机会。本轮'higher for longer'因HBM产能挤兑+LTA锁定，与2018年Q3不同。⏰ **关注信号**：DRAM现货连续4周下跌+合约价涨幅收敛至单季<5%。📅 下次评估：美光5月季报(6月底)。",
+
+"半导体设备|北方华创|设备估值|设备PS|订单增速":"半导体设备的核心原理：**股价跟订单增速的二阶导，不是订单绝对值。**'高订单'已被定价，超额收益来自增速变化。📊 **当前**：北方华创¥603.36 | PS 9.0x | PE 44x(26E)/35x(27E) | 2026E订单640-650亿→2027E 900-1000亿(+38%)。📈 **PS映射**：合同负债增速30-50%→PS 9-12x(当前) | 50%+→12-15x | 15-30%→7-9x。🎯 **看多**。⏰ **连续2季合同负债增速放缓→转向谨慎**。远期市值2万亿(设备市场$700-800亿×国产化率)。",
+
+"光模块|风险|Capex|物料|新易盛|旭创":"光模块核心风险：①CSP Capex绝对值下降（非增速放缓）；②六大物料恢复后从紧缺→宽松，估值溢价消退；③CPO替代风险（英伟达量产不早于2027年底）。📊 **当前PE仅20余倍(27E)**，对比宁德时代80x+处于极低水平。🎯 **看多**，回调是关注窗口。⏰ **Capex增速从80%降到30%不一定转向谨慎**——关键看绝对值是否仍在增长。连续2季Capex下修+PE>30x→规避。",
+
+"PCB|覆铜板|估值|价值量":"PCB核心逻辑：AI服务器单机价值量从普通$30跃升至$300+。📊 **CICC量化模型**：2026年AI PCB市场$100亿(GPU PCB $26.4亿+ASIC PCB $44.6亿+光模块PCB $15.7亿+交换机~$13亿)。ASIC PCB已超越GPU PCB成为最大增量。🎯 **中性偏多**。⏰ **单GPU价值量增速<20%→估值顶**；客户开始转嫁成本(不再全额买单)→规避。蜜月期预计至2027H2。",
+
+"MLCC|被动元件|涨价|库存":"MLCC处于**涨价初期**——国内原厂6月+20%，现货翻倍，交期24周，供需缺口~20%。村田6-7月释放涨价信号。历史规律：涨价三阶段（大涨→震荡→不跟），库存天数<50天+涨价初期是关注窗口。🎯 **看多**。⏰ **库存回升至60天+或连涨后股价不创新高→转向谨慎**。核心标的：火炬电子、云涌科技、三环集团。参考存储涨价逻辑，MLCC利润弹性显著。",
+
+"CPO|共封装光学|什么时候|量产":"CPO与可插拔光模块的生命周期完全不同——CPO是**0→1验证期**，看英伟达/博通量产进度。📊 **当前**：英伟达Spectrum-X Q3450 CPO交换机已量产(2026)，Scale-out侧0→1已突破；Scale-up侧NPU方案先于CPO放量。⚠️ **当前瓶颈**：微环调制良率低、CW光源功率不足、芯片级散热、跨厂商标准缺失。🎯 **关注**——距催化剂30-90天+前期涨幅<20%→看多。核心关注：CW光源、FAU/ELS模组、CPO耦合设备。",
+
+"AI软件|SaaS|ARR|估值|软件":"AI软件/SaaS核心：ARR增速和PS不是线性关系。📊 **量化**：100%+增速→PS 25-65x | 50-100%→20-40x | 30-50%→12-20x | 20-30%→8-12x。⚠️ **核心风险**：ARR增速从50%降到30%时PS**断崖而非线性**收缩——从'颠覆性增长'切换至'成熟增长'框架。🎯 **中性**(Anthropic ARR $440亿但估值$9650亿)。⏰ **NRR<100%→立即规避**(历史跌幅50-70%)。**好消息**：Anthropic Q2首季盈利验证AI商业闭环。",
+
+"人形机器人|Optimus|特斯拉|机器人":"人形机器人是最典型的**0→1赛道**——不能用当期业绩定价。📊 **当前催化剂**：特斯拉Optimus V3 7-8月量产启动 | V3预计6月底/7月初亮相 | 宇树7月中旬上市 | 弗里蒙特产线年产能100万台。📈 **Sell the news概率**：前期涨幅<20%→sell概率仅30%(目前处于此区间)。🎯 **看多**——6月是最佳配置窗口。⏰ **V3发布后+涨幅>40%→sell the news转向谨慎**。板块PE 35倍/5年分位14%，估值处于低位。",
+
+"光纤|光缆|产能|价格":"光纤是典型的**产能缺口型**赛道——扩产周期18-24月，供需缺口不收敛。📊 G652D 83.4元/芯公里(+400%YoY)。海外CSP已提前锁定到28年产能。🎯 **中性偏多**，确定性窗口至2027H1。2027年新产能释放后中性情景回至60-70元。⏰ **头部厂商集中公告新产能→窗口收窄**。",
+
+"消费电子|苹果|iPhone|折叠屏":"消费电子是少数'看产品不看产能'的赛道。📊 **当前**：iPhone 18备货~2.65亿台(+6%YoY)，Pro备货8100万(+30%)，首款折叠屏Q4出货750万。**苹果超级周期节奏**：发布前6个月涨15-25%(最佳窗口)→前3个月10-15%→发布后验证。🎯 **看多**——Q3折叠屏发布前3-4个月布局窗口。",
+
+"AI电力|液冷|HVDC":"AI电力/液冷是**基础设施瓶颈型**赛道。GPU功耗从700W→1800W+，机柜从40kW→500kW-1MW，倒逼供电和散热升级。📊 液冷渗透率~20%→2030年65%。三大方向：800V HVDC | SST固态变压器 | 燃气轮机。🎯 **看多**。",
+
+"产业链|传导|上游|中游|下游":"**AI产业链三层传导框架**是研究总纲。⛓️ **上游设备**：CapEx领先6-12月，最早信号，看多窗口最长。⛓️ **上游硬件**：领先3-6月，业绩弹性最大。⛓️ **中游芯片**：当期验证，估值切换最快。⛓️ **下游CSP**：同步验证。⛓️ **应用端**：滞后6-12月，最后验证。📅 **2026年6月判断**：上游(设备/PCB)→加速兑现期；中游(GPU/存储)→超级周期中段；下游(CSP/应用)→商业闭环形成初期(Anthropic Q2首盈是里程碑)。",
+
+"风险|减仓|清仓|离场|卖出":"当前核心风险清单：⚠️ ①存储BofA指标143>历史峰值126(非警惕信号)；②设备订单增速连续2季放缓→转向谨慎；③光模块CSP Capex绝对值下降→转向谨慎；④AI软件ARR增速跌破30%→PS断崖；⑤光纤2027H1后新产能→窗口收窄。🔍 最关键的跨环节信号：CSP Capex绝对值下降→对AI硬件全面转向谨慎；Token消耗增速放缓→对AI应用转向谨慎。"
+};
+
+function askQuestion(){
+var q=document.getElementById('qaInput').value.trim();var r=document.getElementById('qaResult');
+if(!q){r.className='qa-result show';r.innerHTML='<div class="qa-q">请输入问题</div><div class="qa-a">请在上方输入框中提问，或点击下方推荐问题。</div>';return}
+var best=null,score=0;
+for(var k in KB){var s=0;var kl=k.split('|');for(var i=0;i<kl.length;i++){if(q.includes(kl[i])||kl[i].includes(q))s+=kl[i].length}
+if(s>score){score=s;best=k}}
+r.className='qa-result show';
+if(best&&score>0){r.innerHTML='<div class="qa-q">🤔 '+q+'</div><div class="qa-a">'+KB[best]+'</div>'}
+else{r.innerHTML='<div class="qa-q">🤔 '+q+'</div><div class="qa-a">我在知识库中没有找到直接匹配的内容。请尝试：<br>• 用赛道名称提问（如"存储芯片现在怎么操作"）<br>• 用具体指标提问（如"光模块PE多少"）<br>• 用风险类问题（如"什么时候转向谨慎"）<br><br>覆盖的赛道：存储芯片、半导体设备、光模块、PCB、MLCC、CPO、AI软件、人形机器人、消费电子、光纤、AI电力/液冷</div>'}
+}
+
+var suggestions=["存储芯片现在是看多时机吗？","什么情况要对半导体设备转向谨慎？","光模块的风险是什么？","MLCC涨价到什么时候？","CPO现在能关注吗？","人形机器人Optimus进展如何？","AI产业链的上游中游下游分别怎么看？","PCB市场规模有多大？","AI软件ARR降速风险？","当前应该关注哪些风险信号？"];
+document.getElementById('qaSuggestions').innerHTML=suggestions.map(s=>`<button onclick="document.getElementById('qaInput').value='${s}';askQuestion()">${s}</button>`).join('');
+</script>
+</body>
+</html>
